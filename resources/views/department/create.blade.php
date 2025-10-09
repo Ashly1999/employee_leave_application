@@ -3,7 +3,7 @@
 @section('title', 'Add Department') <!-- Optional: set page title -->
 
 @section('content')
-<form action="" method="POST">
+<form action="{{route('store')}}" method="POST">
     @csrf
     <div class="mb-6">
         <label for="deptName" class="form-label">Department Name</label>
@@ -15,8 +15,20 @@
         <input type="text" id="shortName" name="short_name" class="form-control" placeholder="Enter Short Name" required>
     </div>
 
-   
+
 
     <button type="submit" class="btn btn-primary">Save</button>
+
 </form>
+@if(session('success'))
+<script>
+    Swal.fire({
+        icon: 'success',
+        title: 'Success!',
+        text: '{{ session("success") }}',
+        timer: 2000,
+        showConfirmButton: false
+    });
+</script>
+@endif
 @endsection

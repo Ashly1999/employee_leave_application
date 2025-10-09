@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use App\Models\Department;
 use Illuminate\Http\Request;
 
@@ -12,5 +13,32 @@ class DepartmentController extends Controller
         return view('department.create');
     }
 
-    
+     public function store(Request $request)
+     {
+
+        if (auth()->user()->role == 1)
+        {
+            $request->validate([
+                'dept_name'  => 'required|unique:departments,dept_name',
+                'short_name' => 'required',
+            ], 
+
+            [
+                'dept_name.required' => 'Department Name is required',
+                'dept_name.unique'   => 'Department Name already exists',
+                'short_name.required' => 'Short Name is required',
+            ]);
+
+            $dep = Department::create([
+                'dept_name'  => $request->input('dept_name'),
+                'short_name' => $request->input('short_name'),
+            ]);
+            return redirect()->route('new')->with('success', 'Department created successfully');
+        }
+        else
+        {
+            return view('department.view');
+        }
+       
+    }
 }
