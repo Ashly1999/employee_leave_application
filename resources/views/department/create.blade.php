@@ -1,0 +1,22 @@
+@extends('layouts.new')
+
+@section('title', 'Add Department') <!-- Optional: set page title -->
+
+@section('content')
+<form action="" method="POST">
+    @csrf
+    <div class="mb-6">
+        <label for="deptName" class="form-label">Department Name</label>
+        <input type="text" id="deptName" name="dept_name" class="form-control" placeholder="Enter Department Name" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="shortName" class="form-label">Short Name</label>
+        <input type="text" id="shortName" name="short_name" class="form-control" placeholder="Enter Short Name" required>
+    </div>
+
+   
+
+    <button type="submit" class="btn btn-primary">Save</button>
+</form>
+@endsection

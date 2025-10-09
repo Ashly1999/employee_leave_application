@@ -1,7 +1,30 @@
 <?php
 
+use App\Http\Controllers\AdminController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DepartmentController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
+    Route::get('/', function () {
+        return view('welcome');
+    });
 
-Route::get('/', function () {
-    return view('welcome');
+Route::middleware(['auth', 'role:1'])->group(function () {
+    Route::get('/admin/dashboard', [AdminController::class, 'dashboard'])->name('admin.dashboard');
 });
+
+Route::middleware(['auth', 'role:2'])->group(function () {
+    Route::get('/user/dashboard', [UserController::class, 'dashboard'])->name('user.dashboard');
+});
+
+    Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
+    Route::post('/login', [AuthController::class, 'login']);
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+
+Route::get('register', [AuthController::class, 'registercreate'])->name('register');
+Route::post('register1', [AuthController::class, 'registerstore'])->name('register.store');
+Route::get('new', [UserController::class, 'view'])->name('new');
+Route::get('department', [DepartmentController::class, 'index'])->name('create');
+Route::get('store', [DepartmentController::class, 'store'])->name('store');
+
