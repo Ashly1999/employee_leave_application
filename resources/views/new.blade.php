@@ -74,7 +74,7 @@
 
         <!-- Main Content -->
         <div class="content">
-            <h2 class="text-primary">Welcome, {{ auth()->user()->first_name}}</h2>
+            <h2 class="text-primary">Welcome,{{ auth()->user()->first_name}}</h2>
             <hr>
 
             <div class="table-responsive mt-4">

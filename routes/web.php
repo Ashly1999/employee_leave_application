@@ -3,6 +3,7 @@
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DepartmentController;
+use App\Http\Controllers\LeaveController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
     Route::get('/', function () {
@@ -35,4 +36,5 @@ Route::get('edit/{id}', [DepartmentController::class, 'edit'])->name('department
 Route::post('update/{id}', [DepartmentController::class, 'update'])->name('department.update');
 Route::get('delete/{id}', [DepartmentController::class, 'Destroy'])->name('department.delete');
 
+Route::get('leave', [LeaveController::class, 'index'])->name('leave.create');
 
