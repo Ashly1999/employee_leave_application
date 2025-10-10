@@ -74,16 +74,13 @@ class LeaveController extends Controller
      */
     public function update(Request $request, string $id)
     {
-       
         $leave = Leave::find($id);
         $leave->update([
             'leave_type'  => $request->input('leave_type'),
             'description' => $request->input('description'),
         ]);
-
-        return redirect()->route('leave.view')->with('success', ' updated successfully!');
+        return redirect()->route('leave.view')->with('success','updated successfully!');
     }
-
     /**
      * 
      * Remove the specified resource from storage.

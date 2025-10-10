@@ -11,4 +11,8 @@ class Department extends Model
     'short_name'
 ];
 
+    public function employees()
+    {
+        return $this->hasMany(Employee::class, 'department_id');
+    }
 }
