@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Leave;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class LeaveController extends Controller
@@ -12,7 +13,9 @@ class LeaveController extends Controller
      */
     public function index()
     {
-        return view('leave.create');
+        $leave = Leave::all();
+        return view('leave.view', compact('leave'));
+       
     }
 
     /**
@@ -20,7 +23,7 @@ class LeaveController extends Controller
      */
     public function create()
     {
-        //
+        return view('leave.create');
     }
 
     /**
@@ -28,15 +31,33 @@ class LeaveController extends Controller
      */
     public function store(Request $request)
     {
-        //
+       
+            $request->validate(
+                [
+                    'leave_type'  => 'required',
+                    'description' => 'required',
+                ],
+                [
+                    'leave_type.required' => 'leave_type is required',
+                    'description.required' => 'Short Name is required',
+                ]
+            );
+         
+            $leave = Leave::create([
+                'leave_type'  => $request->input('leave_type'),
+                'description' => $request->input('description'),
+            ]);
+            return redirect()->route('leave.view')->with('success', 'Leave created successfully');
+        
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show()
     {
-        //
+        $leave=Leave::all();
+        return view('leave.view',compact('leave'));
     }
 
     /**
@@ -44,7 +65,8 @@ class LeaveController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $leave=Leave::find($id);
+        return view('leave.edit',compact('leave'));
     }
 
     /**
@@ -52,14 +74,25 @@ class LeaveController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+       
+        $leave = Leave::find($id);
+        $leave->update([
+            'leave_type'  => $request->input('leave_type'),
+            'description' => $request->input('description'),
+        ]);
+
+        return redirect()->route('leave.view')->with('success', ' updated successfully!');
     }
 
     /**
+     * 
      * Remove the specified resource from storage.
      */
     public function destroy(string $id)
     {
-        //
+        Leave::find($id)->delete();
+        $leave = Leave::all();
+        return view('leave.view', compact('leave'));
     }
 }
+

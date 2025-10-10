@@ -63,8 +63,8 @@
             </div>
 
             <a href="{{ route('department.view') }}">Department</a>
-            <a href="#" class="text-red">Leave Type</a>
-            <a href="#">Employees</a>
+            <a href="{{route('leave.view')}}" class="text-red">Leave Type</a>
+            <a href="">Employees</a>
             <a href="#">Leave Management</a>
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
