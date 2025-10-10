@@ -34,10 +34,10 @@
                             <td>{{ $deps->dept_name }}</td>
                             <td>{{ $deps->short_name }}</td>
                             <td class="text-center">
-                                <a href="" class="btn btn-sm btn-outline-primary me-1">
+                                <a href="{{route('department.edit',$deps->id)}}" class="btn btn-sm btn-outline-primary me-1">
                                     <i class="bi bi-pencil-square"></i> Edit
                                 </a>
-                                <a href="" class="btn btn-sm btn-outline-danger" onclick="return confirm('Are you sure you want to delete this department?');">
+                                <a href="{{route('department.delete',$deps->id)}}" class="btn btn-sm btn-outline-danger" onclick="return confirm('Are you sure you want to delete this department?');">
                                     <i class="bi bi-trash"></i> Delete
                                 </a>
                             </td>

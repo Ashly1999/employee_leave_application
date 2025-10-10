@@ -46,4 +46,37 @@ class DepartmentController extends Controller
         return view('department.view',compact('dep'));
     }
 
-}
+    public function edit($id)
+    {
+        $dep = Department::findOrFail($id);
+        return view('department.edit',compact('dep'));
+    }
+
+    public function update($id,Request $request)
+    {
+
+        $request->validate([
+            'dept_name' => 'required|string|max:255',
+            'short_name' => 'required|string|max:50',
+        ]);
+
+        $department = Department::findOrFail($id);
+
+        $department->update([
+            'dept_name' => $request->dept_name,
+            'short_name' => $request->short_name,
+        ]);
+
+        return redirect()->route('department.view')->with('success', 'Department updated successfully!');
+    }
+
+    public function destroy($id)
+    {
+        $dep=Department::find($id);
+        $dep->delete();
+        return redirect()->route('department.view')->with('success', 'Department deleted successfully!');
+    }
+
+    }
+
+

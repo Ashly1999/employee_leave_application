@@ -28,5 +28,8 @@ Route::get('new', [UserController::class, 'view'])->name('new');
 Route::get('department', [DepartmentController::class, 'index'])->name('create');
 Route::post('store', [DepartmentController::class, 'store'])->name('store');
 Route::get('view', [DepartmentController::class, 'show'])->name('department.view');
+Route::get('edit/{id}', [DepartmentController::class, 'edit'])->name('department.edit');
+Route::post('update/{id}', [DepartmentController::class, 'update'])->name('department.update');
+Route::get('delete/{id}', [DepartmentController::class, 'Destroy'])->name('department.delete');
 
 
