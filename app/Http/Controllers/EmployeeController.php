@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Department;
+use App\Models\Employee;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 
 class EmployeeController extends Controller
 {
@@ -19,7 +22,8 @@ class EmployeeController extends Controller
      */
     public function create()
     {
-        //
+         $dep=Department::all();
+         return view('employee.create',compact('dep'));
     }
 
     /**
@@ -27,8 +31,27 @@ class EmployeeController extends Controller
      */
     public function store(Request $request)
     {
-        //
+       
+        $emp = Employee::create([
+            'employee_code'  => $request->input('employee_code'),
+            'first_name' => $request->input('first_name'),
+            'last_name' => $request->input('last_name'),
+            'gender' => $request->input('gender'),
+            'birthdate' => $request->input('birthdate'),
+            'department_id' => $request->input('department_id'),
+            'number' => $request->input('mobile'),
+            'email' => $request->input('email'),
+            'password' => Hash::make($request->input('password')),
+            'address' => $request->input('address'),
+            'city' => $request->input('city'),
+            'Country' => $request->input('country'),
+            'cpassword' => $request->input('password_confirmation'),
+            
+        ]);
+       
+        return redirect()->route('new')->with('success', 'employee created successfully');
     }
+    
 
     /**
      * Display the specified resource.

@@ -19,8 +19,7 @@ class DepartmentController extends Controller
     public function store(Request $request)
      {
 
-        if (auth()->user()->role == 1)
-        {
+      
             $request->validate([
                 'dept_name'  => 'required|unique:departments,dept_name',
                 'short_name' => 'required',
@@ -30,18 +29,17 @@ class DepartmentController extends Controller
                 'dept_name.unique'   => 'Department Name already exists',
                 'short_name.required' =>'Short Name is required',
             ]);
-            $dep = Department::create([
+            $dep=Department::all();
+            $deps = Department::create([
                 'dept_name'  => $request->input('dept_name'),
                 'short_name' => $request->input('short_name'),
             ]);
-            return redirect()->route('new')->with('success','Department created successfully');
-        }
-        else
-        {
-            return view('department.view');
+            
+       
+            return view('department.view',compact('dep'));
         }
 
-    }
+    
 
     public function show(Request $request)
     {

@@ -3,6 +3,7 @@
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DepartmentController;
+use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\LeaveController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
@@ -47,3 +48,7 @@ Route::get('leave.edit/{id}', [LeaveController::class, 'edit'])->name('leave.edi
 Route::post('leave.update/{id}', [LeaveController::class, 'update'])->name('leave.update');
 
 Route::get('leave.delete/{id}', [LeaveController::class, 'Destroy'])->name('leave.delete');
+
+
+Route::get('employee', [EmployeeController::class, 'create'])->name('employee.create');
+Route::post('employee', [EmployeeController::class, 'store'])->name('employee.store');

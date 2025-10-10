@@ -13,21 +13,14 @@
         </div>
 
         <div class="card-body">
-            @if($dep->isEmpty())
+         
             <div class="text-center text-muted py-4">
                 <i class="bi bi-exclamation-circle fs-3"></i>
                 <p class="mt-2 mb-0">No departments found.</p>
             </div>
-            @else
+          
             <div class="table-responsive">
-                <form action="{{ route('department.view') }}" method="GET" class="mb-3">
-                    <div class="input-group">
-                        <input type="text" name="search" class="form-control"
-                            placeholder="Search Department"
-                            value="{{ $search }}"> 
-                        <button class="btn btn-primary" type="submit">Search</button>
-                    </div>
-                </form>
+                
                 <table class="table table-hover align-middle">
                     <thead class="table-primary">
                         <tr>
@@ -54,7 +47,7 @@
                     </tbody>
                 </table>
             </div>
-            @endif
+        
         </div>
     </div>
 </div>
