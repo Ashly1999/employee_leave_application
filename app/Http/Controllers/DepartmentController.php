@@ -13,7 +13,10 @@ class DepartmentController extends Controller
         return view('department.create');
     }
 
-     public function store(Request $request)
+   
+
+
+    public function store(Request $request)
      {
 
         if (auth()->user()->role == 1)
@@ -40,10 +43,16 @@ class DepartmentController extends Controller
 
     }
 
-    public function show()
+    public function show(Request $request)
     {
         $dep=Department::all();
-        return view('department.view',compact('dep'));
+        $search = $request->input('search');
+        $dep = Department::when($search, function ($query, $search) {
+          
+            return $query->where('dept_name', 'like', "%{$search}%")
+                ->orWhere('short_name', 'like', "%{$search}%");
+        })->get();
+        return view('department.view',compact('dep','search'));
     }
 
     public function edit($id)
