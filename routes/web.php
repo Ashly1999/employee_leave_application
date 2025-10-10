@@ -27,4 +27,6 @@ Route::post('register1', [AuthController::class, 'registerstore'])->name('regist
 Route::get('new', [UserController::class, 'view'])->name('new');
 Route::get('department', [DepartmentController::class, 'index'])->name('create');
 Route::post('store', [DepartmentController::class, 'store'])->name('store');
+Route::get('view', [DepartmentController::class, 'show'])->name('department.view');
+
 

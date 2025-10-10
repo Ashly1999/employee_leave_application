@@ -59,10 +59,10 @@
         <div class="sidebar">
             <div class="profile-container">
                 <img src="{{ asset('image/profile.jpg') }}" class="profile-img" alt="Profile Image">
-                <h5 class="mt-2">{{ auth()->user()->first_name }}</h5>w
+                <h5 class="mt-2">{{ auth()->user()->first_name }}</h5>
             </div>
 
-            <a href="{{route('create')}}">Department</a>
+            <a href="{{route('department.view')}}">Department</a>
             <a href="#" class="text-red">Leave Type</a>
             <a href="#">Employees</a>
             <a href="#">Leave Management</a>

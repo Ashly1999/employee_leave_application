@@ -22,23 +22,28 @@ class DepartmentController extends Controller
                 'dept_name'  => 'required|unique:departments,dept_name',
                 'short_name' => 'required',
             ], 
-
             [
                 'dept_name.required' => 'Department Name is required',
                 'dept_name.unique'   => 'Department Name already exists',
-                'short_name.required' => 'Short Name is required',
+                'short_name.required' =>'Short Name is required',
             ]);
-
             $dep = Department::create([
                 'dept_name'  => $request->input('dept_name'),
                 'short_name' => $request->input('short_name'),
             ]);
-            return redirect()->route('new')->with('success', 'Department created successfully');
+            return redirect()->route('new')->with('success','Department created successfully');
         }
         else
         {
             return view('department.view');
         }
-       
+
     }
+
+    public function show()
+    {
+        $dep=Department::all();
+        return view('department.view',compact('dep'));
+    }
+
 }

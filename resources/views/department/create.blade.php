@@ -1,7 +1,6 @@
 @extends('layouts.new')
 
-@section('title', 'Add Department') <!-- Optional: set page title -->
-
+@section('title', 'Add Department')
 @section('content')
 <form action="{{route('store')}}" method="POST">
     @csrf
@@ -15,9 +14,8 @@
         <input type="text" id="shortName" name="short_name" class="form-control" placeholder="Enter Short Name" required>
     </div>
 
-
-
     <button type="submit" class="btn btn-primary">Save</button>
+    <a href="{{route('department.view')}}" class="btn btn-secondary">View</a>
 
 </form>
 @if(session('success'))
